@@ -20,6 +20,7 @@ const DESCRIPTION =
 // thumbnail beside the text rather than a full-width banner. On Vercel, Next.js fills in the
 // production domain for its address, so previews keep working when the domain changes.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio.omkarblr.com"),
   title: TITLE,
   description: DESCRIPTION,
   openGraph: {
