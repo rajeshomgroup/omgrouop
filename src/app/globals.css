@@ -3033,3 +3033,1075 @@ a {
         display: none;
     }
 }
+
+/* ============================================
+   HERO STORY & MEET THE MAKERS OVERLAYS (TRANSPARENT)
+   ============================================ */
+.hero-story-card,
+.hero-makers-card {
+    max-width: min(860px, 92vw);
+    padding: clamp(1rem, 2vw, 1.8rem) clamp(1rem, 2.5vw, 2rem);
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 4px 22px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 0, 0, 0.65);
+    pointer-events: auto;
+}
+.hero-card-eyebrow {
+    margin: 0 0 0.65rem;
+    font-family: var(--font-heading);
+    font-size: clamp(0.72rem, 1vw, 0.86rem);
+    font-weight: 800;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+.hero-card-heading {
+    margin: 0 0 1.2rem;
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: #fff;
+}
+.hero-card-heading span {
+    color: var(--color-accent);
+}
+.hero-story-copy {
+    margin: 0 0 1rem;
+    font-size: clamp(0.95rem, 1.35vw, 1.18rem);
+    font-weight: 500;
+    line-height: 1.65;
+    color: #ffffff;
+}
+.hero-story-tagline {
+    margin: 1.3rem 0 0;
+    padding-top: 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.05rem, 1.6vw, 1.38rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #7fffd0;
+}
+.hero-makers-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+}
+.hero-makers-number {
+    font-size: clamp(2.8rem, 6.5vw, 4.8rem);
+    margin-bottom: 0;
+    text-shadow: none;
+}
+.hero-makers-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    display: inline-grid;
+    gap: 0.55rem;
+    text-align: left;
+}
+.hero-makers-list li {
+    position: relative;
+    padding: 0.25rem 0 0.25rem 1.4rem;
+    background: transparent;
+    border: none;
+    font-size: clamp(0.92rem, 1.3vw, 1.15rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.95);
+}
+.hero-makers-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.65rem;
+    color: var(--color-accent);
+}
+.hero-makers-list strong {
+    color: #fff;
+    font-weight: 800;
+}
+@media (max-width: 768px) {
+    .hero-story-card,
+    .hero-makers-card {
+        max-width: 92vw;
+        padding: 0.75rem 0.5rem;
+    }
+    .hero-makers-header {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        margin-bottom: 0.9rem;
+    }
+    .hero-makers-list {
+        gap: 0.4rem;
+    }
+    .hero-makers-list li {
+        padding: 0.2rem 0 0.2rem 1.2rem;
+        font-size: 0.85rem;
+    }
+}
+
+/* ============================================
+   BACKGROUND MUSIC TOGGLE
+   ============================================ */
+.bg-music-toggle {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    z-index: 95;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(18, 24, 30, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+    pointer-events: none;
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+.bg-music-toggle.is-visible {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+.bg-music-toggle.is-playing {
+    border-color: rgba(79, 195, 160, 0.55);
+}
+.bg-music-toggle:hover {
+    border-color: var(--color-accent);
+}
+.bg-music-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 12px;
+}
+.bg-music-bars i {
+    display: block;
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: background-color 0.25s ease;
+}
+.bg-music-toggle.is-playing .bg-music-bars i {
+    background: var(--color-accent);
+    animation: musicEq 0.9s ease-in-out infinite alternate;
+}
+.bg-music-toggle.is-playing .bg-music-bars i:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.bg-music-toggle.is-playing .bg-music-bars i:nth-child(3) {
+    animation-delay: 0.4s;
+}
+@keyframes musicEq {
+    from { height: 3px; }
+    to { height: 12px; }
+}
+@media (max-width: 768px) {
+    .bg-music-toggle {
+        top: auto;
+        right: 16px;
+        bottom: 68px;
+        padding: 8px 12px;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+    }
+}
+
+/* ============================================
+   ADDITIONAL MACHINERY — SECTION A:
+   AUTO-ADVANCING (3s) 3D DEPTH-DECK + ANIMATED BLUEPRINT BG
+   ============================================ */
+.extra-machinery-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 0.85rem;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+.extra-machinery-eyebrow span {
+    width: 28px;
+    height: 1px;
+    background: currentColor;
+}
+.extra-machinery-desc {
+    max-width: 640px;
+    margin: 0.9rem auto 0;
+    font-size: clamp(0.9rem, 1.15vw, 1.05rem);
+    line-height: 1.6;
+    color: rgba(245, 245, 247, 0.7);
+}
+.extra-machine-index {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: var(--color-accent);
+}
+.extra-machine-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(79, 195, 160, 0.38);
+    background: rgba(79, 195, 160, 0.08);
+    color: #9dffdc;
+}
+.extra-machine-specs {
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+}
+.extra-machine-specs li {
+    position: relative;
+    padding-left: 1.15rem;
+    font-size: clamp(0.88rem, 1.05vw, 0.98rem);
+    line-height: 1.5;
+    color: rgba(245, 245, 247, 0.82);
+}
+.extra-machine-specs li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.58em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 10px rgba(79, 195, 160, 0.7);
+}
+
+.machinery-deck-section {
+    position: relative;
+    z-index: 20;
+    height: 520vh;
+    background: #06090e;
+    color: var(--color-text);
+}
+.machinery-deck-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 6vw 48px;
+}
+
+/* Animated Blueprint Background */
+.machinery-bg-blueprint {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+.machinery-bg-grid {
+    position: absolute;
+    inset: -120px 0;
+    background-image:
+        linear-gradient(rgba(79, 195, 160, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 195, 160, 0.075) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 20%, transparent 82%);
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 20%, transparent 82%);
+    will-change: transform;
+}
+.machinery-bg-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.42;
+    will-change: transform;
+}
+.machinery-bg-orb-1 {
+    width: 44vw;
+    height: 44vw;
+    max-width: 580px;
+    max-height: 580px;
+    top: -12%;
+    left: -8%;
+    background: radial-gradient(circle, rgba(79, 195, 160, 0.38), transparent 70%);
+    animation: deckOrbDrift1 16s ease-in-out infinite alternate;
+}
+.machinery-bg-orb-2 {
+    width: 40vw;
+    height: 40vw;
+    max-width: 520px;
+    max-height: 520px;
+    bottom: -14%;
+    right: -6%;
+    background: radial-gradient(circle, rgba(27, 107, 138, 0.48), transparent 70%);
+    animation: deckOrbDrift2 20s ease-in-out infinite alternate;
+}
+.machinery-bg-scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 5%, rgba(79, 195, 160, 0.45) 50%, transparent 95%);
+    box-shadow: 0 0 24px rgba(79, 195, 160, 0.5);
+    opacity: 0.45;
+    animation: deckScanline 7.5s linear infinite;
+}
+@keyframes deckOrbDrift1 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(8vw, 6vh, 0) scale(1.14); }
+}
+@keyframes deckOrbDrift2 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-7vw, -8vh, 0) scale(1.16); }
+}
+@keyframes deckScanline {
+    0% { top: -4%; opacity: 0; }
+    12% { opacity: 0.45; }
+    88% { opacity: 0.45; }
+    100% { top: 104%; opacity: 0; }
+}
+
+.machinery-deck-shell {
+    position: relative;
+    z-index: 2;
+    width: min(1280px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.5rem, 3vh, 2.5rem);
+}
+.machinery-deck-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-left: max(0px, calc(210px - 6vw));
+}
+.machinery-deck-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 3.3rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: #fff;
+}
+.machinery-deck-header h2 span {
+    color: var(--color-accent);
+}
+.machinery-deck-counter {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--font-heading);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.machinery-deck-counter strong {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 900;
+    color: var(--color-accent);
+    line-height: 1;
+}
+.machinery-deck-counter span {
+    font-size: 0.9rem;
+    color: rgba(245, 245, 247, 0.5);
+    letter-spacing: 0.1em;
+}
+
+.machinery-deck-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+}
+.machinery-deck-cards {
+    position: relative;
+    width: 100%;
+    height: min(56svh, 460px);
+    transform-style: preserve-3d;
+}
+.machinery-deck-card {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border-radius: 22px;
+    border: 1px solid rgba(79, 195, 160, 0.24);
+    background: #0b1117;
+    overflow: hidden;
+    cursor: zoom-in;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    will-change: transform, opacity;
+    transition:
+        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.65s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+.machinery-deck-card.is-active {
+    border-color: rgba(79, 195, 160, 0.65);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 42px rgba(79, 195, 160, 0.18);
+}
+.machinery-deck-card.is-light {
+    background: #ffffff;
+    padding: 1.5rem;
+}
+.machinery-deck-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.machinery-deck-card.is-contain img {
+    object-fit: contain;
+}
+.machinery-deck-card.is-active:hover img {
+    transform: scale(1.035);
+}
+.machinery-deck-zoom-hint {
+    position: absolute;
+    right: 16px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(7, 12, 16, 0.76);
+    border: 1px solid rgba(79, 195, 160, 0.35);
+    color: #fff;
+    font-family: var(--font-heading);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+}
+.machinery-deck-card.is-active:hover .machinery-deck-zoom-hint {
+    opacity: 1;
+    transform: none;
+}
+
+.machinery-deck-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+}
+.machinery-deck-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-height: 225px;
+    animation: deckReadoutIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes deckReadoutIn {
+    from { opacity: 0; transform: translate3d(0, 18px, 0); }
+    to { opacity: 1; transform: none; }
+}
+.machinery-deck-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+.machinery-deck-name {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.45rem, 2.5vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.18;
+    color: #fff;
+}
+.machinery-deck-specs {
+    margin-top: 0.35rem;
+}
+.machinery-deck-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.4rem;
+}
+.machinery-deck-pill {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.65);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.machinery-deck-pill:hover {
+    border-color: var(--color-accent);
+    color: #fff;
+    transform: translateY(-2px);
+}
+.machinery-deck-pill.is-active {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #06110e;
+    box-shadow: 0 0 18px rgba(79, 195, 160, 0.45);
+}
+.machinery-deck-progress {
+    height: 3px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+.machinery-deck-progress-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-accent), #7fffd0);
+    transform-origin: left;
+    transform: scaleX(0.05);
+}
+.machinery-deck-progress-fill.is-autotimer {
+    animation: deckAutoTimer 3s linear forwards;
+}
+@keyframes deckAutoTimer {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+/* ============================================
+   ADDITIONAL MACHINERY — SECTION B:
+   PINNED 3D ORBITAL COVERFLOW ARC + SPOTLIGHT BEAMS & SPARKS
+   ============================================ */
+.workshop-arc-section {
+    position: relative;
+    z-index: 20;
+    height: 540vh;
+    background: #05070c;
+    color: var(--color-text);
+}
+.workshop-arc-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 90px 5vw 42px;
+}
+
+.workshop-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+.workshop-bg-aurora {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.36;
+    will-change: transform;
+}
+.workshop-bg-aurora-1 {
+    width: 50vw;
+    height: 50vw;
+    max-width: 660px;
+    max-height: 660px;
+    top: -10%;
+    right: -10%;
+    background: radial-gradient(circle, rgba(245, 158, 11, 0.34), rgba(79, 195, 160, 0.22) 55%, transparent 72%);
+    animation: bayAurora1 16s ease-in-out infinite alternate;
+}
+.workshop-bg-aurora-2 {
+    width: 48vw;
+    height: 48vw;
+    max-width: 640px;
+    max-height: 640px;
+    bottom: -14%;
+    left: -10%;
+    background: radial-gradient(circle, rgba(79, 195, 160, 0.34), rgba(27, 107, 138, 0.3) 55%, transparent 72%);
+    animation: bayAurora2 20s ease-in-out infinite alternate;
+}
+@keyframes bayAurora1 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(-8vw, 10vh, 0) scale(1.16); }
+}
+@keyframes bayAurora2 {
+    0% { transform: translate3d(0, 0, 0) scale(1); }
+    100% { transform: translate3d(9vw, -9vh, 0) scale(1.14); }
+}
+
+/* Sweeping Exhibition Spotlight Beams */
+.workshop-bg-beam {
+    position: absolute;
+    top: -30%;
+    width: 34vw;
+    height: 160%;
+    opacity: 0.14;
+    filter: blur(28px);
+    transform-origin: top center;
+    will-change: transform;
+}
+.workshop-bg-beam-1 {
+    left: 16%;
+    background: linear-gradient(180deg, rgba(79, 195, 160, 0.75), transparent 78%);
+    animation: bayBeamSweep1 11s ease-in-out infinite alternate;
+}
+.workshop-bg-beam-2 {
+    right: 16%;
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.65), transparent 78%);
+    animation: bayBeamSweep2 13s ease-in-out infinite alternate;
+}
+@keyframes bayBeamSweep1 {
+    0% { transform: rotate(-24deg); }
+    100% { transform: rotate(14deg); }
+}
+@keyframes bayBeamSweep2 {
+    0% { transform: rotate(22deg); }
+    100% { transform: rotate(-16deg); }
+}
+
+/* Scroll-rotating geometric CAD rings */
+.workshop-bg-rings {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: min(76vw, 720px);
+    height: min(76vw, 720px);
+    transform: translate(-50%, -50%);
+    opacity: 0.28;
+    pointer-events: none;
+    will-change: transform;
+}
+.workshop-bg-rings span {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed rgba(79, 195, 160, 0.4);
+}
+.workshop-bg-rings span:nth-child(2) {
+    inset: 14%;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.08);
+}
+.workshop-bg-rings span:nth-child(3) {
+    inset: 28%;
+    border-style: dotted;
+    border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* Rising forge & emerald micro-sparks */
+.workshop-bg-sparks {
+    position: absolute;
+    inset: 0;
+}
+.workshop-bg-sparks i {
+    position: absolute;
+    bottom: -16px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 14px var(--color-accent);
+    opacity: 0;
+    animation: baySparkRise 10s linear infinite;
+}
+.workshop-bg-sparks i:nth-child(1) { left: 8%; animation-delay: 0s; animation-duration: 9s; }
+.workshop-bg-sparks i:nth-child(2) { left: 16%; animation-delay: 1.8s; animation-duration: 12s; background: #fbbf24; box-shadow: 0 0 14px #fbbf24; }
+.workshop-bg-sparks i:nth-child(3) { left: 25%; animation-delay: 3.4s; animation-duration: 10s; }
+.workshop-bg-sparks i:nth-child(4) { left: 34%; animation-delay: 0.9s; animation-duration: 13s; width: 5px; height: 5px; }
+.workshop-bg-sparks i:nth-child(5) { left: 43%; animation-delay: 5.1s; animation-duration: 11s; background: #fbbf24; box-shadow: 0 0 14px #fbbf24; }
+.workshop-bg-sparks i:nth-child(6) { left: 52%; animation-delay: 2.5s; animation-duration: 8.5s; }
+.workshop-bg-sparks i:nth-child(7) { left: 60%; animation-delay: 6.2s; animation-duration: 11.5s; }
+.workshop-bg-sparks i:nth-child(8) { left: 68%; animation-delay: 4.0s; animation-duration: 9.5s; background: #fbbf24; box-shadow: 0 0 14px #fbbf24; }
+.workshop-bg-sparks i:nth-child(9) { left: 76%; animation-delay: 1.2s; animation-duration: 10.5s; }
+.workshop-bg-sparks i:nth-child(10) { left: 83%; animation-delay: 7.0s; animation-duration: 12.5s; background: #fbbf24; box-shadow: 0 0 14px #fbbf24; }
+.workshop-bg-sparks i:nth-child(11) { left: 89%; animation-delay: 3.0s; animation-duration: 9s; width: 5px; height: 5px; }
+.workshop-bg-sparks i:nth-child(12) { left: 95%; animation-delay: 5.8s; animation-duration: 11s; }
+@keyframes baySparkRise {
+    0% { transform: translate3d(0, 0, 0) scale(0.5); opacity: 0; }
+    15% { opacity: 0.85; }
+    80% { opacity: 0.5; }
+    100% { transform: translate3d(34px, -110vh, 0) scale(1.25); opacity: 0; }
+}
+
+.workshop-arc-shell {
+    position: relative;
+    z-index: 2;
+    width: min(1320px, 100%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(0.8rem, 2vh, 1.4rem);
+}
+.workshop-arc-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-left: max(0px, calc(210px - 5vw));
+}
+.workshop-arc-header h2 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3.8vw, 3.2rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1.05;
+    color: #fff;
+}
+.workshop-arc-header h2 span {
+    background: linear-gradient(120deg, #9dffdc 0%, var(--color-accent) 55%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 3D Curved Coverflow Stage */
+.workshop-arc-stage {
+    position: relative;
+    flex: 1;
+    min-height: 260px;
+    max-height: 54svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+}
+.workshop-arc-card {
+    position: absolute;
+    width: min(56vw, 660px);
+    height: min(46svh, 410px);
+    padding: 0;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #0b1117;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+    will-change: transform, opacity, filter;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.workshop-arc-card.is-active {
+    cursor: zoom-in;
+    border-color: rgba(79, 195, 160, 0.75);
+    box-shadow:
+        0 34px 96px rgba(0, 0, 0, 0.8),
+        0 0 48px rgba(79, 195, 160, 0.25),
+        0 0 18px rgba(251, 191, 36, 0.16);
+}
+.workshop-arc-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.workshop-arc-card.is-contain img {
+    object-fit: contain;
+}
+.workshop-arc-card.is-active:hover img {
+    transform: scale(1.045);
+}
+.workshop-arc-sheen {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.22) 50%, transparent 78%);
+    transform: translateX(-130%);
+    transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+.workshop-arc-card.is-active .workshop-arc-sheen {
+    transform: translateX(130%);
+}
+.workshop-arc-badge {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(6, 11, 16, 0.78);
+    border: 1px solid rgba(79, 195, 160, 0.45);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--color-accent);
+    pointer-events: none;
+}
+
+/* Active Bay HUD Readout */
+.workshop-arc-hud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: flex-end;
+    gap: 1.5rem;
+    padding: 1rem 1.4rem;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: linear-gradient(160deg, rgba(16, 24, 32, 0.72), rgba(8, 12, 18, 0.62));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+.workshop-arc-readout {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    animation: deckReadoutIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.workshop-arc-readout-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.workshop-arc-num {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: transparent;
+    -webkit-text-stroke: 1px var(--color-accent);
+    line-height: 1;
+}
+.workshop-arc-title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 2.1vw, 1.7rem);
+    font-weight: 800;
+    color: #fff;
+}
+.workshop-arc-spec {
+    margin: 0;
+    font-size: clamp(0.84rem, 1vw, 0.96rem);
+    color: rgba(245, 245, 247, 0.78);
+    line-height: 1.45;
+}
+.workshop-arc-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    min-width: 170px;
+}
+.workshop-arc-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.workshop-arc-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.25);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+.workshop-arc-dot.is-active {
+    width: 28px;
+    background: linear-gradient(90deg, var(--color-accent), #fbbf24);
+    box-shadow: 0 0 14px rgba(79, 195, 160, 0.55);
+}
+.workshop-arc-progress {
+    width: 170px;
+}
+
+/* Shared Lightbox Modal */
+.extra-machine-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: rgba(5, 8, 12, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+.extra-machine-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 32px;
+    border: none;
+    background: none;
+    color: #fff;
+    font-size: 2.6rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.extra-machine-modal-close:hover {
+    color: var(--color-accent);
+}
+.extra-machine-modal-content {
+    max-width: min(1100px, 92vw);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+.extra-machine-modal-content img {
+    max-width: 100%;
+    max-height: 76vh;
+    border-radius: 14px;
+    object-fit: contain;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+}
+.extra-machine-modal-content img.is-light {
+    background: #fff;
+    padding: 1rem;
+}
+.extra-machine-modal-caption {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+.extra-machine-modal-caption strong {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    color: #fff;
+}
+.extra-machine-modal-caption span {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 900px) {
+    .machinery-deck-sticky {
+        padding: 132px 5vw 78px;
+        align-items: flex-start;
+    }
+    .machinery-deck-header,
+    .workshop-arc-header {
+        padding-left: 0;
+        align-items: center;
+    }
+    .machinery-deck-stage {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    .machinery-deck-cards {
+        height: min(34svh, 260px);
+    }
+    .machinery-deck-info {
+        gap: 0.75rem;
+    }
+    .machinery-deck-readout {
+        min-height: 175px;
+        gap: 0.55rem;
+    }
+    .machinery-deck-name {
+        font-size: 1.2rem;
+    }
+    .machinery-deck-specs li {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+    .machinery-deck-pills {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 6px;
+        margin-top: 0.25rem;
+    }
+    .machinery-deck-pill {
+        width: 32px;
+        height: 32px;
+        font-size: 0.66rem;
+        flex: none;
+    }
+    .workshop-arc-sticky {
+        padding: 130px 4vw 76px;
+    }
+    .workshop-arc-card {
+        width: 82vw;
+        height: min(34svh, 250px);
+    }
+    .workshop-arc-hud {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+    }
+    .workshop-arc-controls {
+        align-items: flex-start;
+        min-width: 0;
+        width: 100%;
+    }
+    .workshop-arc-progress {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .workshop-arc-section {
+        height: auto;
+    }
+    .workshop-arc-sticky {
+        position: relative;
+        height: auto;
+        padding-block: 5rem;
+    }
+    .machinery-bg-orb,
+    .machinery-bg-scanline,
+    .machinery-deck-progress-fill.is-autotimer,
+    .workshop-bg-aurora,
+    .workshop-bg-beam,
+    .workshop-bg-sparks i {
+        animation: none !important;
+    }
+    .workshop-arc-stage {
+        max-height: none;
+        display: grid;
+        gap: 1.2rem;
+    }
+    .workshop-arc-card {
+        position: relative;
+        width: 100%;
+        height: 260px;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        filter: none !important;
+    }
+}

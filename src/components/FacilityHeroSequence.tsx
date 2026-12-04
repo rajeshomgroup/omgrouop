@@ -75,11 +75,12 @@ export default function FacilityHeroSequence() {
             // The name waits until the camera has pulled back far enough for the real sign
             // to sit above it, so the two never overlap.
             const windows = [
-                { start: 0.165, shown: 0.185, hide: 0.245, end: 0.265 },
-                { start: 0.28, shown: 0.30, hide: 0.40, end: 0.425 },
-                { start: 0.45, shown: 0.48, hide: 0.66, end: 0.69 },
-                { start: 0.78, shown: 0.81, hide: 0.90, end: 0.925 },
-                { start: 0.93, shown: 0.96, hide: Infinity, end: Infinity },
+                { start: 0.08, shown: 0.10, hide: 0.175, end: 0.195 },
+                { start: 0.21, shown: 0.235, hide: 0.365, end: 0.39 },
+                { start: 0.41, shown: 0.435, hide: 0.565, end: 0.59 },
+                { start: 0.615, shown: 0.64, hide: 0.74, end: 0.765 },
+                { start: 0.785, shown: 0.81, hide: 0.895, end: 0.915 },
+                { start: 0.925, shown: 0.955, hide: Infinity, end: Infinity },
             ];
 
             overlays.forEach((overlay, i) => {
@@ -298,7 +299,7 @@ export default function FacilityHeroSequence() {
             </a>
 
             {/* Section 0: Grand Facility & Headquarters Sequence */}
-            <div className="scroll-section" id="section-0" ref={sectionRef} style={{ height: "1000vh", position: "relative" }}>
+            <div className="scroll-section" id="section-0" ref={sectionRef} style={{ height: "1150vh", position: "relative" }}>
                 <div className="sticky-wrapper" style={{ background: "transparent" }}>
                     <video
                         ref={videoRef}
@@ -361,32 +362,60 @@ export default function FacilityHeroSequence() {
                         </div>
                     </div>
 
-                    {/* Overlay 1: Team size while entering the building */}
+                    {/* Overlay 1: Our Story (Second Slide) */}
                     <div className="hero-text-overlay pos-center text-center" data-index="1">
-                        <div className="hero-stat-box">
-                            <div className="hero-stat-number">200+</div>
-                            <div className="hero-stat-label">TEAM SIZE</div>
+                        <div className="hero-story-card">
+                            <h2 className="hero-card-heading">
+                                <span>OUR</span> STORY
+                            </h2>
+                            <p className="hero-story-copy">
+                                Omkar Enterprises&apos; journey is fueled by offering integrated branding solutions from concept development to flawless execution by delivering cost-effective results across pan India without compromising on quality.
+                            </p>
+                            <p className="hero-story-copy">
+                                Our team has collaborated with diverse clients, delivering impactful visual experiences across indoor and outdoor spaces that don&apos;t just stand out — they drive results.
+                            </p>
+                            <p className="hero-story-tagline">
+                                &ldquo;From Concept to Display — We Bring Brands to Life&rdquo;
+                            </p>
                         </div>
                     </div>
 
-                    {/* Overlay 2: Production volume inside the facility */}
+                    {/* Overlay 2: Meet The Makers / Team size while entering the building */}
                     <div className="hero-text-overlay pos-center text-center" data-index="2">
+                        <div className="hero-makers-card">
+                            <p className="hero-card-eyebrow">Meet The Makers</p>
+                            <div className="hero-makers-header">
+                                <div className="hero-stat-number hero-makers-number">200+</div>
+                                <div className="hero-stat-label">TEAM SIZE</div>
+                            </div>
+                            <ul className="hero-makers-list">
+                                <li><strong>18 Production &amp; Execution Teams</strong> with <strong>36+ Skilled Implementers</strong></li>
+                                <li><strong>5 Client Service Units</strong> with <strong>20+ Experienced Executives</strong></li>
+                                <li><strong>3 Fabrication Teams</strong> with <strong>22+ Specialists</strong></li>
+                                <li><strong>2 Expert Design Teams</strong> with <strong>5+ Creative Minds</strong></li>
+                                <li><strong>Master Carpenter Team</strong> with <strong>10+ Crew Members</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    {/* Overlay 3: Production volume inside the facility */}
+                    <div className="hero-text-overlay pos-center text-center" data-index="3">
                         <div className="hero-stat-box">
                             <div className="hero-stat-number">1000+</div>
                             <div className="hero-stat-label">PROJECTS</div>
                         </div>
                     </div>
 
-                    {/* Overlay 3: Work area during the exterior pullback */}
-                    <div className="hero-text-overlay pos-center text-center" data-index="3">
+                    {/* Overlay 4: Work area during the exterior pullback */}
+                    <div className="hero-text-overlay pos-center text-center" data-index="4">
                         <div className="hero-stat-box">
                             <div className="hero-stat-number">20K</div>
                             <div className="hero-stat-label">TOTAL WORK SQFT</div>
                         </div>
                     </div>
 
-                    {/* Overlay 4: Final centered ending title */}
-                    <div className="hero-text-overlay pos-center text-center" data-index="4">
+                    {/* Overlay 5: Final centered ending title */}
+                    <div className="hero-text-overlay pos-center text-center" data-index="5">
                         <div className="hero-stat-box works-intro" style={{ maxWidth: "960px" }}>
                             <h2 className="hero-title-bold works-intro-title">
                                 <span className="text-white">OUR</span> <span style={{ color: "#4FC3A0" }}>WORKS</span>

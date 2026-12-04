@@ -20,6 +20,7 @@ const ICONS = {
   phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
   pin: 'M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  globe: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-9.5 10h19M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z',
 };
 
 export default function ThankYouSection() {
@@ -114,8 +115,7 @@ export default function ThankYouSection() {
           </h2>
           <span className="thanks-rule" aria-hidden="true" />
           <p className="thanks-about">
-            Omkar Enterprises&apos; journey is fueled by offering integrated branding solutions, from concept development
-            to flawless execution, delivering cost-effective results across pan India without compromising on quality.
+            &ldquo;From Concept to Display — We Bring Brands to Life&rdquo;
           </p>
 
           <div className="thanks-cards">
@@ -125,6 +125,10 @@ export default function ThankYouSection() {
                 <li className="thanks-card-item"><Icon path={ICONS.user} /><strong>Rajesh Y K</strong></li>
                 <li className="thanks-card-item"><Icon path={ICONS.phone} /><a href="tel:+919902714333">+91 99027 14333</a></li>
                 <li className="thanks-card-item"><Icon path={ICONS.mail} /><a href="mailto:rajesh@omkarblr.com">rajesh@omkarblr.com</a></li>
+                <li className="thanks-card-item">
+                  <Icon path={ICONS.globe} />
+                  <a href="https://portfolio.omkarblr.com" target="_blank" rel="noopener noreferrer">portfolio.omkarblr.com</a>
+                </li>
               </ul>
               {/* Mirrors Get directions so both cards end on a matching button at the same height. */}
               <a className="thanks-card-item thanks-directions" href="tel:+919902714333">

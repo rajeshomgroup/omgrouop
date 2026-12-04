@@ -22,8 +22,10 @@ import IndiaMapSection from "@/components/IndiaMapSection";
 import ISOSection from "@/components/ISOSection";
 import BrandsPuzzle from "@/components/BrandsPuzzle";
 import MachineryTitle from "@/components/MachineryTitle";
+import AdditionalMachinerySection from "@/components/AdditionalMachinerySection";
 import ThankYouSection from "@/components/ThankYouSection";
 import AutoScrollControls from "@/components/AutoScrollControls";
+import BackgroundMusic from "@/components/BackgroundMusic";
 
 export default function Home() {
   const mainRef = useRef<HTMLElement>(null);
@@ -60,6 +62,7 @@ export default function Home() {
       <TPSSequence />
       <PrecisionMachineSequence />
       <UltimateMachineSequence />
+      <AdditionalMachinerySection />
       <BrandSignages />
       <ChannelLetters />
       <FacadeSection />
@@ -74,6 +77,7 @@ export default function Home() {
       <ISOSection />
       <ThankYouSection />
       <AutoScrollControls />
+      <BackgroundMusic />
     </main>
   );
 }

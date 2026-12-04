@@ -22,9 +22,9 @@ const images = [
     "caption": "ASIAN PAINTS WOODTECH TEXTURE BOARDS"
   },
   {
-    "src": "/assets/portfolio/nso/fabric-board-exhibition-showroom.webp",
-    "alt": "Fabric Board Exhibition Showroom",
-    "caption": "FABRIC BOARD EXHIBITION SHOWROOM"
+    "src": "/assets/portfolio/nso/us-polo-assn-store-display.webp",
+    "alt": "U.S. Polo Assn. Retail Wall Display",
+    "caption": "U.S. POLO ASSN. STORE DISPLAY"
   },
   {
     "src": "/assets/portfolio/nso/michelin-showroom-reception.webp",
